@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Social sharing artwork for FLORÉA (1200×630). Rendered to public/og-image.jpg -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../src/assets/fonts/bodoni-moda-latin-opsz-normal.woff2)}
+@font-face{font-family:B;font-style:italic;src:url(../src/assets/fonts/bodoni-moda-latin-opsz-italic.woff2)}
+@font-face{font-family:H;src:url(../src/assets/fonts/hanken-grotesk-latin-wght-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;background:#faf7f2;color:#242421;font-family:H;position:relative;overflow:hidden}
+.word{position:absolute;left:72px;top:150px;font-family:B;font-size:190px;letter-spacing:-.04em;line-height:1}
+.word .e{position:relative;display:inline-block}
+.word .acc{position:absolute;left:54%;top:-.2em;width:.2em;height:.32em;color:#8a2d48;transform:rotate(8deg)}
+.word .dot{color:#8a2d48}
+.tag{position:absolute;left:78px;top:385px;font-family:B;font-size:46px;letter-spacing:-.01em}
+.tag em{color:#8a2d48}
+.lab{position:absolute;left:80px;bottom:62px;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:#4d4c46}
+.no{position:absolute;left:80px;top:70px;font-family:B;font-size:22px;color:#8a2d48}
+.plate{position:absolute;right:0;top:0;width:430px;height:630px;background:#f1e4e3;border-top-left-radius:260px 200px;overflow:hidden}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+</style></head><body>
+<p class="no">N° 03 — Ranunculus asiaticus</p>
+<div class="plate"><svg id="s" viewBox="0 0 430 630"></svg></div>
+<p class="word">flor<span class="e">e<svg class="acc" viewBox="0 0 10 16"><path d="M2 15.5 C0.4 10 2.6 3.6 8.6 0.6 C9.6 6.4 7.4 12.6 2 15.5Z" fill="currentColor"/></svg></span>a<span class="dot">.</span></p>
+<p class="tag">Beauty, grown with <em>intention.</em></p>
+<p class="lab">A portfolio concept · Designed &amp; developed by Nour</p>
+<script>
+const s=document.getElementById('s');let h='';
+const pet=(l,w)=>`M0 0 C${l*.22} ${-w} ${l*.86} ${-w*1.15} ${l} 0 C${l*.86} ${w*1.15} ${l*.22} ${w} 0 0Z`;
+for(let r=0;r<10;r++){const n=14-Math.floor(r/2),L=200*Math.pow(1-r/10.4,1.05),W=L*2.9/n;for(let i=0;i<n;i++){const a=r*11+r*180/n+360/n*i;h+=`<path d="${pet(L,W)}" transform="translate(250 330) rotate(${a}) translate(${4+r*.8} 0)" fill="#f1e4e3" stroke="#a3505f" stroke-opacity="${.5+r/25}" stroke-width="1.1"/>`}}
+h+='<circle cx="250" cy="330" r="8" fill="#f1e4e3" stroke="#a3505f"/>';s.innerHTML=h;
+</script></body></html>

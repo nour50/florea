@@ -1,0 +1,113 @@
+/* ——— Calendar table ——— */
+.cal {
+  position: relative;
+  overflow-x: auto;
+  border-top: 1px solid var(--hairline);
+  -webkit-overflow-scrolling: touch;
+}
+.cal:focus-visible {
+  outline-offset: 2px;
+}
+.cal__table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.cal__corner {
+  width: 15rem;
+  text-align: left;
+  padding: 1rem 1rem 1rem 0;
+  font-weight: 500;
+}
+.cal__mh {
+  padding: 0.75rem 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: center;
+}
+.cal__mh abbr {
+  text-decoration: none;
+}
+.cal__mh.is-hl {
+  color: var(--ink);
+  background: var(--wash);
+}
+.cal__mbtn {
+  width: 100%;
+  min-height: 2.75rem;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+.cal__mbtn:hover {
+  color: var(--ink);
+}
+.cal__mbtn[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.cal__rh {
+  text-align: left;
+  font-weight: 400;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+.cal__rh a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem 0.75rem 0;
+  min-height: 2.75rem;
+}
+.cal__rh a:hover .cal__name {
+  color: var(--accent);
+}
+
+.cal__name {
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  white-space: nowrap;
+  transition: color var(--d-quick);
+}
+.cal__common {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal__c {
+  border-top: 1px solid var(--hairline);
+  padding: 0.6rem 2px;
+  vertical-align: bottom;
+  height: 3rem;
+}
+.cal__c.is-hl {
+  background: var(--wash);
+}
+.cal__c .avail__bar {
+  height: 100%;
+}
+.cal__c.avail__m--0 .avail__bar {
+  height: 1px;
+}
+.cal__c.avail__m--1 .avail__bar {
+  height: 25%;
+}
+.cal__c.avail__m--2 .avail__bar {
+  height: 60%;
+}
+.cal__c.avail__m--3 .avail__bar {
+  height: 100%;
+}
+.cal tbody tr {
+  transition: background var(--d-quick);
+}
+.cal tbody tr:hover {
+  background: rgb(138 45 72 / 0.05);
+}
+

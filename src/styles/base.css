@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Base — reset, typography, accessibility primitives
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h-compact) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  overflow-x: clip;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+::selection {
+  background: var(--petal);
+  color: var(--ink);
+}
+
+/* — Focus — always visible, drawn as a soft double hairline — */
+:focus-visible {
+  outline: 2px solid var(--mulberry);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--petal);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: calc(var(--z-intro) + 10);
+  padding: 0.85rem 1.25rem;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: var(--t-small);
+  letter-spacing: 0.04em;
+  transform: translateY(-160%);
+  transition: transform var(--d-quick) var(--ease-bloom);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+.display,
+.h1,
+.h2,
+.h3,
+.h4 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mega {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-mega);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+.display {
+  font-size: var(--t-display);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.03em;
+}
+.h1 {
+  font-size: var(--t-h1);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.h2 {
+  font-size: var(--t-h2);
+  line-height: var(--lh-head);
+}
+.h3 {
+  font-size: var(--t-h3);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+.h4 {
+  font-size: var(--t-h4);
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+}
+
+/* Emotional italic — the brand's "voice" */
+em.voice,
+.voice {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.accent-ink {
+  color: var(--accent);
+}
+
+.lede {
+  font-size: var(--t-lede);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.prose {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+
+.label {
+  font-family: var(--f-sans);
+  font-size: var(--t-label);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.label--muted {
+  color: var(--ink-muted);
+}
+
+.botanical {
+  font-family: var(--f-display);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.numeral {
+  font-family: var(--f-display);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: 'lnum';
+}
+
+.small {
+  font-size: var(--t-small);
+  line-height: 1.55;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.on-dark {
+  color: var(--on-green);
+}
+.on-dark .voice,
+.bg-green .voice,
+.on-dark .numeral,
+.on-dark .label .numeral {
+  color: var(--petal);
+}
+.on-dark .lede,
+.on-dark .prose,
+.on-dark .muted,
+.on-dark .label--muted {
+  color: var(--on-green-muted);
+}
+
+/* ==========================================================================
+   Layout primitives
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+}
+.section-sm {
+  padding-block: var(--section-sm);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 0;
+}
+
+.bg-porcelain {
+  background: var(--porcelain);
+}
+.bg-green {
+  background: var(--green);
+  color: var(--on-green);
+}
+.bg-mulberry {
+  background: var(--mulberry);
+  color: var(--on-green);
+}
+
+main:focus {
+  outline: none;
+}
+
+.on-dark .index-num {
+  color: var(--petal);
+}
